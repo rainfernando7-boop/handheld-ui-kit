@@ -107,7 +107,7 @@ loading   - loading animation
     --height-details-p: 94px;
     --height-bar: 32px;
     --height-bar-lg: 46px;
-    /* exact is 36px */
+    /* opininated, matches smaller text (exact 36px) */
     --height-pictochat-header: 34px;
     --height-info: 96px;
     --height-info-container: 90px;
@@ -120,6 +120,7 @@ loading   - loading animation
 
     /* global styles */
     font-family: var(--font-system), 'Segoe UI', system-ui, Roboto, Helvetica, Arial;
+    /* opinionated, slightly smaller than exact */
     font-size: 17px;
     line-height: 26px;
     text-rendering: geometricPrecision;
@@ -397,7 +398,9 @@ loading   - loading animation
 @layer loading {
   .loading-container {
     display: grid;
+    width: -moz-fit-content;
     width: fit-content;
+    height: -moz-fit-content;
     height: fit-content;
     flex-shrink: 0;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -573,6 +576,10 @@ loading   - loading animation
     text-decoration: none;
   }
 
+  a:-moz-any-link > button {
+    color: black;
+  }
+
   a:any-link > button {
     color: black;
   }
@@ -600,7 +607,13 @@ loading   - loading animation
     border-color: black;
     color: white;
     outline-style: none;
+    & *::-moz-selection {
+      background-color: var(--color-ds-text-focus);
+    }
     & *::selection {
+      background-color: var(--color-ds-text-focus);
+    }
+    &::-moz-selection {
       background-color: var(--color-ds-text-focus);
     }
     &::selection {
@@ -613,6 +626,8 @@ loading   - loading animation
   input[type='radio'] {
     height: var(--height-button-radio);
     width: var(--width-button-radio);
+    -webkit-appearance: none;
+    -moz-appearance: none;
     appearance: none;
     border-style: solid;
     border-width: 2px;
@@ -643,6 +658,7 @@ loading   - loading animation
     display: flex;
     flex-direction: column;
     -webkit-user-select: none;
+    -moz-user-select: none;
     user-select: none;
   }
 
@@ -658,6 +674,7 @@ loading   - loading animation
     padding-top: 1px;
     text-align: center;
     -webkit-user-select: none;
+    -moz-user-select: none;
     user-select: none;
 
     /* todo: use inset border and repeating gradient for details p */
@@ -720,12 +737,20 @@ loading   - loading animation
     padding-inline: calc(var(--text-padding));
     text-align: center;
     color: white;
+    & *::-moz-selection {
+      background-color: var(--color-ds-text-focus);
+    }
     & *::selection {
+      background-color: var(--color-ds-text-focus);
+    }
+    &::-moz-selection {
       background-color: var(--color-ds-text-focus);
     }
     &::selection {
       background-color: var(--color-ds-text-focus);
     }
+
+    -o-border-image: url('./assets/images/alert_border.svg') 15;
 
     border-image: url('./assets/images/alert_border.svg') 15;
     background: repeating-linear-gradient(
@@ -864,6 +889,8 @@ loading   - loading animation
     padding-inline: var(--text-padding);
     color: white;
 
+    -o-border-image: url('./assets/images/info_border.svg') 4;
+
     border-image: url('./assets/images/info_border.svg') 4;
   }
 
@@ -910,6 +937,7 @@ loading   - loading animation
       var(--color-ds-pictochat-border) 6px,
       var(--color-ds-pictochat-border) 8px
     );
+    -o-border-image: url('./assets/images/pictochat_border.svg') 8;
     border-image: url('./assets/images/pictochat_border.svg') 8;
   }
 
@@ -946,6 +974,8 @@ loading   - loading animation
     padding-inline: var(--text-padding);
     width: var(--width-pictochat);
 
+    -o-border-image: url('./assets/images/pictochat_message_border.svg') 8;
+
     border-image: url('./assets/images/pictochat_message_border.svg') 8;
 
     background-size: cover;
@@ -968,11 +998,21 @@ loading   - loading animation
     padding-inline: var(--text-padding);
     width: var(--width-pictochat);
 
+    -o-border-image: url('./assets/images/pictochat_status.svg') 8;
+
     border-image: url('./assets/images/pictochat_status.svg') 8;
   }
 
   .pictochat-enter-highlight {
+    & *::-moz-selection {
+      background-color: var(--color-ds-pictochat-enter);
+      color: black;
+    }
     & *::selection {
+      background-color: var(--color-ds-pictochat-enter);
+      color: black;
+    }
+    &::-moz-selection {
       background-color: var(--color-ds-pictochat-enter);
       color: black;
     }
@@ -983,7 +1023,15 @@ loading   - loading animation
   }
 
   .pictochat-exit-highlight {
+    & *::-moz-selection {
+      background-color: var(--color-ds-pictochat-exit);
+      color: black;
+    }
     & *::selection {
+      background-color: var(--color-ds-pictochat-exit);
+      color: black;
+    }
+    &::-moz-selection {
       background-color: var(--color-ds-pictochat-exit);
       color: black;
     }
