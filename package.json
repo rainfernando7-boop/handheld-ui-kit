@@ -15,7 +15,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/spiritov/ds.css.git"
+    "url": "git+https://github.com/rainfernando7-boop/handheld-ui-kit.git"
   },
   "keywords": [
     "css",
@@ -28,9 +28,9 @@
   "author": "spiritov",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/spiritov/ds.css/issues"
+    "url": "https://github.com/rainfernando7-boop/handheld-ui-kit/issues"
   },
-  "homepage": "https://github.com/spiritov/ds.css#readme",
+  "homepage": "https://github.com/rainfernando7-boop/handheld-ui-kit#readme",
   "devDependencies": {
     "autoprefixer": "^10.5.2",
     "postcss": "^8.5.16",
